@@ -662,13 +662,13 @@ body {
     position: relative;
     width: 100%;
     max-width: 360px;
-    aspect-ratio: 4/5;
+    aspect-ratio: 1/1;
 }
 
 .image-border {
     position: absolute;
     inset: -1px;
-    border-radius: 20px;
+    border-radius: 50%;
     background: linear-gradient(180deg, rgba(31, 111, 235, 0.4), rgba(0, 242, 254, 0.05));
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -682,7 +682,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: 0 40px 80px -25px rgba(0, 0, 0, 0.8);
     transition: transform var(--transition-slow);
@@ -690,60 +690,6 @@ body {
 
 .image-wrapper:hover .profile-pic {
     transform: scale(1.02);
-}
-
-/* Floating info tags on portrait */
-.floating-tag {
-    position: absolute;
-    background: rgba(15, 15, 19, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-    z-index: 5;
-    white-space: nowrap;
-    animation: floatVertical 6s ease-in-out infinite alternate;
-    animation-delay: var(--delay);
-}
-
-.tag-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background-color: var(--accent-bright);
-    box-shadow: 0 0 6px var(--accent-bright);
-}
-
-.tag-top {
-    top: 15%;
-    left: -32px;
-}
-
-.tag-mid {
-    top: 45%;
-    right: -24px;
-}
-
-.tag-bot {
-    bottom: 12%;
-    left: -16px;
-}
-
-@keyframes floatVertical {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-10px);
-    }
 }
 
 /* Infinite Marquee Strip */
@@ -1839,13 +1785,14 @@ body {
     font-family: var(--font-heading);
     font-size: clamp(56px, 12vw, 150px);
     font-weight: 700;
-    line-height: 0.9;
+    line-height: 1.15;
     letter-spacing: -0.05em;
     color: var(--text-primary);
     text-align: center;
     margin-bottom: 48px;
-    mask-image: linear-gradient(180deg, #000 50%, transparent 95%);
-    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 95%);
+    padding-bottom: 0.06em;
+    mask-image: linear-gradient(180deg, #000 50%, rgba(0, 0, 0, 0.3) 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 .footer-mega .serif-italic {
@@ -1992,18 +1939,6 @@ body {
 
     .hero-visual {
         grid-row: 1;
-    }
-
-    .floating-tag.tag-top {
-        left: -10px;
-    }
-
-    .floating-tag.tag-mid {
-        right: -10px;
-    }
-
-    .floating-tag.tag-bot {
-        left: -10px;
     }
 
     .about-bottom-row {
