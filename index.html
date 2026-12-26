@@ -1,969 +1,332 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Éderson Façanha | Desenvolvedor Front-end & React — Fortaleza, CE</title>
-
-    <!-- Meta Tags SEO -->
     <meta name="description"
-        content="Desenvolvedor Front-end em transição para o mercado. Especializado em React, JavaScript e UI/UX. Estudante de ADS na Unifor. Confira meus projetos e contrate!">
-    <meta name="keywords"
-        content="contratar desenvolvedor front-end júnior, desenvolvedor front-end estagiário, programador react júnior, dev front-end fortaleza, estágio desenvolvimento de sistemas, desenvolvedor júnior react, desenvolvedor javascript, react js, figma para desenvolvedores, supabase integrador, desenvolvedor fortaleza ce, programador ceará, unifor ads">
-
-    <link rel="shortcut icon" href="./assets/icone_site.png?v=1" type="image/png">
-    <link rel="icon" href="./assets/icone_site.png?v=1" type="image/png" sizes="32x32">
-
-    <!-- Google Fonts: Outfit (Display/Sans), Instrument Serif (Editorial/Italic), Inter (Body/Sans), JetBrains Mono (Technical/Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-
+        content="Desenvolvedor front-end em Fortaleza, com foco em React, JavaScript e UI/UX. Estudante de ADS na Unifor, disponível para estágio e vaga júnior. Veja os projetos.">
+    <meta name="theme-color" content="#050506">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Éderson Façanha, desenvolvedor front-end">
+    <meta property="og:description" content="Projetos web e mobile em React, React Native e JavaScript.">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="./assets/icone_site.png" type="image/png">
+    <link rel="preload" href="./assets/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol><symbol id="i-javascript" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></symbol><symbol id="i-html5" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></symbol><symbol id="i-figma" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="i-nodedotjs" viewBox="0 0 24 24"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></symbol><symbol id="i-supabase" viewBox="0 0 24 24"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></symbol><symbol id="i-typescript" viewBox="0 0 24 24"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol><symbol id="i-postgresql" viewBox="0 0 24 24"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol><symbol id="i-git" viewBox="0 0 24 24"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol></svg>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Background Glows -->
-    <div class="glow-wrap" aria-hidden="true">
-        <span class="glow-orb glow-blue"></span>
-        <span class="glow-orb glow-purple"></span>
-        <span class="glow-orb glow-orange"></span>
-    </div>
-
-    <!-- Floating Navbar -->
-    <header class="navbar">
-        <div class="container nav-content">
-            <a href="#home" class="logo">
-                <span class="logo-txt">EF<span class="dot">.</span></span>
-            </a>
-            <nav class="nav-links">
-                <a href="#home" class="active">Início</a>
-                <a href="#about">Sobre</a>
-                <a href="#projects">Projetos</a>
-                <a href="#skills">Tecnologias</a>
-                <a href="#contact">Contato</a>
-            </nav>
-            <a href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer" class="btn-navbar">
-                Falar no WhatsApp
-            </a>
-            <button class="menu-btn" aria-label="Menu" aria-expanded="false">
-                <i data-lucide="menu"></i>
-            </button>
-        </div>
+    <header class="nav">
+        <a href="#inicio" class="brand" translate="no" aria-label="Éderson Façanha, voltar ao início">EF<span>.</span></a>
+        <nav id="menu" aria-label="Principal">
+            <a href="#sobre">Sobre</a>
+            <a href="#trajetoria">Trajetória</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#tecnologias">Tecnologias</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <a class="btn btn-s" href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Falar no WhatsApp</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
     </header>
 
-    <!-- Mobile Drawer Navigation -->
-    <div class="mobile-menu" aria-hidden="true">
-        <nav class="mobile-nav-links">
-            <a href="#home">01. Início</a>
-            <a href="#about">02. Sobre</a>
-            <a href="#projects">03. Projetos</a>
-            <a href="#skills">04. Tecnologias</a>
-            <a href="#contact">05. Contato</a>
-            <a href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer" class="mobile-cta-btn">
-                Falar no WhatsApp
-            </a>
-        </nav>
-    </div>
-
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container hero-container">
-                <div class="hero-top-bar">
-                    <div class="hero-status">
-                        <span class="status-dot"></span>
-                        <span class="status-text">DISPONÍVEL PARA ESTÁGIO & PROJETOS</span>
-                    </div>
-                    <div class="hero-meta">
-                        <span class="loc-text">Fortaleza · CE — Brasil</span>
-                        <span class="lang-text"><span class="lang-dot"></span>Inglês B2</span>
-                    </div>
+    <main id="conteudo">
+        <section class="hero" id="inicio">
+            <canvas class="luz" aria-hidden="true"></canvas>
+            <div class="wrap">
+                <p class="who"><img class="" src="./assets/otimizadas/retrato.webp" width="900" height="1088" alt=""><span><b translate="no">Éderson Façanha</b> <i>Disponível para estágio e vaga júnior</i></span></p>
+                <h1>Construindo interfaces que se comportam como <em>arte</em> e funcionam como <em>software</em></h1>
+                <p class="lead">Sou desenvolvedor front-end em Fortaleza e estudo ADS na Unifor. Transformo ideias visuais em código limpo com React, JavaScript e Figma.</p>
+                <div class="actions">
+                    <a class="btn" href="#projetos">Ver projetos</a>
+                    <a class="btn btn-g" href="#trajetoria">Ver trajetória</a>
                 </div>
-
-                <div class="hero-layout">
-                    <div class="hero-text reveal">
-                        <span class="hero-number">N° 01 — Front-end Developer</span>
-                        <h1 class="hero-title">
-                            Construindo interfaces que se comportam como <em class="serif-italic">arte</em> e funcionam
-                            como <em class="serif-italic">software</em>.
-                        </h1>
-                        <h2 class="hero-subtitle">Éderson Façanha</h2>
-                        <p class="hero-description">
-                            Estudante de Análise e Desenvolvimento de Sistemas na <strong>Unifor</strong>. Focado em
-                            <strong>React</strong>, <strong>JavaScript</strong> e no design de interfaces refinadas com
-                            <strong>Figma/UX</strong>. Transformo ideias visuais em código limpo, rápido e responsivo.
-                        </p>
-                        <div class="hero-buttons">
-                            <a href="#projects" class="btn-primary">
-                                Ver Projetos <i data-lucide="arrow-right" class="icon-sm"></i>
-                            </a>
-                            <a href="#about" class="btn-secondary">
-                                Ver Trajetória <i data-lucide="user" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="hero-visual reveal">
-                        <div class="image-wrapper">
-                            <div class="image-border"></div>
-                            <img src="./assets/foto.jpg" alt="Éderson Façanha" class="profile-pic"
-                                onerror="this.src='https://ui-avatars.com/api/?name=Ederson+F&background=111&color=00F2FE&size=500'">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Marquee Infinite Loop -->
-            <div class="hero-marquee-wrap">
-                <div class="marquee-label">Stack</div>
-                <div class="marquee-container">
-                    <div class="marquee-track">
-                        <span class="marquee-item"><span class="item-dot"></span>React</span>
-                        <span class="marquee-item"><span class="item-dot"></span>JavaScript ES6+</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Figma & UI</span>
-                        <span class="marquee-item"><span class="item-dot"></span>HTML5 & CSS3</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Node.js</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Supabase</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Git & GitHub</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Design Responsivo</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Clean Code</span>
-                        <!-- Repeated for loop -->
-                        <span class="marquee-item"><span class="item-dot"></span>React</span>
-                        <span class="marquee-item"><span class="item-dot"></span>JavaScript ES6+</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Figma & UI</span>
-                        <span class="marquee-item"><span class="item-dot"></span>HTML5 & CSS3</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Node.js</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Supabase</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Git & GitHub</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Design Responsivo</span>
-                        <span class="marquee-item"><span class="item-dot"></span>Clean Code</span>
-                    </div>
+                <div class="show">
+                    <div class="win"><img src="./assets/otimizadas/rpg-destaque.webp" width="1800" height="1125" alt="RPGConnect, comunidade de RPG e jogos de mesa, aberto no computador"></div>
+                    <div class="phone p1"><img class="" src="./assets/otimizadas/elasegura.webp" width="301" height="650" alt="ElaSegura, app de segurança para mulheres"></div>
+                    <div class="phone p2"><img src="./assets/otimizadas/alexandria-celular.webp" width="660" height="1428" alt="Alexandria, comunidade de leitura, no celular"></div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about section">
-            <div class="container">
-                <div class="section-meta reveal">
-                    <span class="meta-num">§ 02</span>
-                    <span class="meta-name">Sobre mim / About</span>
-                </div>
+        <div class="faixa"><ul aria-label="Tecnologias que uso nos projetos" translate="no"><li><svg class="ic" aria-hidden="true"><use href="#i-react"/></svg>React</li><li><svg class="ic" aria-hidden="true"><use href="#i-javascript"/></svg>JavaScript</li><li><svg class="ic" aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li><li><svg class="ic" aria-hidden="true"><use href="#i-figma"/></svg>Figma</li><li><svg class="ic" aria-hidden="true"><use href="#i-nodedotjs"/></svg>Node.js</li><li><svg class="ic" aria-hidden="true"><use href="#i-supabase"/></svg>Supabase</li><li><svg class="ic" aria-hidden="true"><use href="#i-postgresql"/></svg>PostgreSQL</li><li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg>Git</li><li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</li></ul><ul aria-hidden="true" translate="no"><li><svg class="ic" aria-hidden="true"><use href="#i-react"/></svg>React</li><li><svg class="ic" aria-hidden="true"><use href="#i-javascript"/></svg>JavaScript</li><li><svg class="ic" aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li><li><svg class="ic" aria-hidden="true"><use href="#i-figma"/></svg>Figma</li><li><svg class="ic" aria-hidden="true"><use href="#i-nodedotjs"/></svg>Node.js</li><li><svg class="ic" aria-hidden="true"><use href="#i-supabase"/></svg>Supabase</li><li><svg class="ic" aria-hidden="true"><use href="#i-postgresql"/></svg>PostgreSQL</li><li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg>Git</li><li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</li></ul></div>
 
-                <div class="about-layout-full">
-                    <div class="about-main reveal">
-                        <header class="section-header">
-                            <span class="eyebrow">Quem está por trás</span>
-                            <h2 class="section-title">Desenvolvedor por código, <em class="serif-italic">designer por
-                                    empatia</em>.</h2>
-                        </header>
-
-                        <div class="about-bio">
-                            <p class="lead">
-                                Minha jornada na tecnologia começou com a vontade de criar soluções visuais incríveis.
-                                Hoje, como estudante de <strong>Análise e Desenvolvimento de Sistemas na
-                                    Unifor</strong>, entendo que o front-end perfeito é aquele que equilibra performance
-                                técnica com uma experiência de uso natural.
-                            </p>
-                            <p>
-                                Atualmente, dedico meus dias a dominar o ecossistema do <strong>React</strong> e
-                                aprofundar em boas práticas de <strong>JavaScript assíncrono, consumo de APIs e
-                                    modularização de estilos</strong>. Além de programar, utilizo ferramentas como o
-                                <strong>Figma</strong> para garantir que a interface desenhada seja fiel à implementada,
-                                com foco absoluto em usabilidade e responsividade.
-                            </p>
-                            <p>
-                                Minha meta no momento é fazer minha estreia no mercado corporativo de tecnologia. Trago
-                                comigo facilidade de aprendizado acelerado, disciplina de estudo contínuo e a vontade de
-                                somar com equipes de alta performance.
-                            </p>
-                        </div>
-
-                        <!-- Identity Strip -->
-                        <div class="identity-strip reveal">
-                            <div class="id-chip">
-                                <span class="id-chip-key"><i data-lucide="building-2"
-                                        class="chip-icon"></i>Instituição</span>
-                                <span class="id-chip-val">Unifor — Fortaleza, CE</span>
-                            </div>
-                            <div class="id-chip">
-                                <span class="id-chip-key"><i data-lucide="code-2" class="chip-icon"></i>Foco</span>
-                                <span class="id-chip-val">Front-end · React / JS</span>
-                            </div>
-                            <div class="id-chip">
-                                <span class="id-chip-key"><i data-lucide="badge-check"
-                                        class="chip-icon"></i>Nível</span>
-                                <span class="id-chip-val">Estagiário / Júnior</span>
-                            </div>
-                            <div class="id-chip">
-                                <span class="id-chip-key"><i data-lucide="languages"
-                                        class="chip-icon"></i>Idiomas</span>
-                                <span class="id-chip-val">PT (Nativo) · EN (B2)</span>
-                            </div>
-                            <a href="mailto:edersonsouza662@gmail.com" class="id-chip id-chip-link">
-                                <span class="id-chip-key"><i data-lucide="mail" class="chip-icon"></i>E-mail</span>
-                                <span class="id-chip-val">edersonsouza662@gmail.com</span>
-                            </a>
-                        </div>
-
-                        <div class="about-bottom-row">
-                            <div class="about-signature-wrap">
-                                <div class="signature">Éderson Façanha</div>
-                                <div class="signature-legend">Desenvolvedor Front-end & Estudante de ADS</div>
-                            </div>
-
-                            <!-- Metrics Grid -->
-                            <div class="metrics-grid">
-                                <div class="metric-card">
-                                    <div class="metric-num">1.000+</div>
-                                    <div class="metric-lbl">Horas dedicadas a código e design</div>
-                                </div>
-                                <div class="metric-card">
-                                    <div class="metric-num">10+</div>
-                                    <div class="metric-lbl">Projetos práticos e repositórios</div>
-                                </div>
-                                <div class="metric-card">
-                                    <div class="metric-num">2º Ano</div>
-                                    <div class="metric-lbl">ADS na Unifor (Em Andamento)</div>
-                                </div>
-                                <div class="metric-card">
-                                    <div class="metric-num">100%</div>
-                                    <div class="metric-lbl">Foco em clean code & componentes</div>
-                                </div>
-                            </div>
-                        </div>
+        <section class="sec" id="sobre" aria-labelledby="t-sobre">
+            <div class="wrap">
+                <div class="bento">
+                    <div class="card texto c7">
+                        <h2 id="t-sobre">Desenvolvedor por código, <em>designer por empatia</em></h2>
+                        <p>Minha jornada na tecnologia começou com a vontade de criar soluções visuais incríveis. Hoje, como
+                            estudante de Análise e Desenvolvimento de Sistemas na Unifor, entendo que o front-end perfeito é
+                            aquele que equilibra performance técnica com uma experiência de uso natural.</p>
+                        <p>Dedico meus dias a dominar o ecossistema do React e a aprofundar JavaScript assíncrono, consumo de
+                            APIs e modularização de estilos. Uso o Figma para garantir que a interface implementada seja fiel à
+                            desenhada.</p>
+                        <p>Minha meta agora é conquistar um estágio e somar com uma boa equipe.</p>
                     </div>
+                    <figure class="card retrato c5">
+                        <img class="" src="./assets/otimizadas/retrato.webp" width="900" height="1088" alt="Éderson Façanha, de óculos e camisa polo branca" loading="lazy">
+                        <figcaption><b translate="no">Éderson Façanha</b><span>Front-end, React e JavaScript</span></figcaption>
+                    </figure>
+                    <div class="card num c3"><b>2024</b><span>início da carreira em tecnologia</span></div>
+                    <div class="card num c3"><b>10+</b><span>projetos práticos no GitHub</span></div>
+                    <div class="card num c3"><b>5º ano</b><span>de ADS na Unifor, em andamento</span></div>
+                    <div class="card num c3"><b>B2</b><span>de inglês, e português nativo</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects section">
-            <div class="container">
-                <div class="section-meta reveal">
-                    <span class="meta-num">§ 03</span>
-                    <span class="meta-name">Portfólio / Projetos em Destaque</span>
-                </div>
-
-                <header class="section-header reveal">
-                    <span class="eyebrow">Trabalhos Realizados</span>
-                    <h2 class="section-title">Aplicações reais, <em class="serif-italic">soluções de ponta a ponta</em>.
-                    </h2>
-                    <p class="section-sub">Projetos desenvolvidos com foco em arquitetura de componentes, experiência do
-                        usuário e integração de serviços modernos.</p>
-                </header>
-
-                <div class="projects-grid">
-                    <!-- Project 1 -->
-                    <article class="project-card reveal theme-blue">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-phone-frame">
-                                <img src="./assets/elasegura.png" alt="Tela inicial do aplicativo ElaSegura"
-                                    class="visual-phone-screen" loading="lazy">
-                            </div>
-                            <span class="project-card-index">01</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">App Mobile · Segurança</span>
-                                <h3 class="project-card-title">ElaSegura</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Promover a segurança preventiva das mulheres através de monitoramento de localização
-                                em tempo real, mapeamento dinâmico de áreas de risco e acionamento simplificado de
-                                alertas e contatos de emergência.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">React Native</span>
-                                <span class="tech-chip">Expo Router</span>
-                                <span class="tech-chip">TypeScript</span>
-                                <span class="tech-chip">Leaflet API</span>
-                                <span class="tech-chip">Reanimated</span>
-                                <span class="tech-chip">Node.js</span>
-                                <span class="tech-chip">PostgreSQL</span>
-                                <span class="tech-chip">Express</span>
-                            </div>
-                            <a href="https://github.com/EdersonSouzaa/APPSegurancaMulheres" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 2 -->
-                    <article class="project-card reveal theme-red">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>mininetflix.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/mininetflix.png" alt="Tela inicial do MiniNetflix">
-                                </div>
-                            </div>
-                            <span class="project-card-index">02</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · Streaming Clone</span>
-                                <h3 class="project-card-title">MiniNetflix</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Treinar o conhecimento de front-end sobre as tecnologias utilizadas, com ênfase em
-                                clean code, componentização visual e interfaces simples e agradáveis.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">HTML5</span>
-                                <span class="tech-chip">CSS3</span>
-                                <span class="tech-chip">JavaScript</span>
-                            </div>
-                            <a href="https://github.com/EdersonSouzaa/miniprojeto_netflix" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 3 -->
-                    <article class="project-card reveal theme-green">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-phone-frame">
-                                <img src="./assets/fluxofinancas.png" alt="Tela inicial do aplicativo FluxoFinanças"
-                                    class="visual-phone-screen" loading="lazy">
-                            </div>
-                            <span class="project-card-index">03</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Projeto Fullstack · Web e Mobile</span>
-                                <h3 class="project-card-title">FluxoFinanças</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Promover uma melhor organização financeira dos gastos, separando despesas por
-                                diversas categorias e acompanhando recebimentos em uma visão geral clara.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">React Native</span>
-                                <span class="tech-chip">Expo Router</span>
-                                <span class="tech-chip">TypeScript</span>
-                                <span class="tech-chip">Reanimated</span>
-                                <span class="tech-chip">Node.js</span>
-                                <span class="tech-chip">PostgreSQL</span>
-                                <span class="tech-chip">Express</span>
-                            </div>
-                            <a href="https://github.com/EdersonSouzaa/FluxoFinancas" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 4 -->
-                    <article class="project-card reveal theme-yellow">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-phone-frame">
-                                <img src="./assets/cinelist.png" alt="Tela inicial do aplicativo CineList"
-                                    class="visual-phone-screen" loading="lazy">
-                            </div>
-                            <span class="project-card-index">04</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Projeto Fullstack · Web e Mobile</span>
-                                <h3 class="project-card-title">CineList</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Catálogo de filmes e séries com busca, tendências e favoritos, consumindo a API do
-                                TMDB para trazer avaliações, categorias e lançamentos atualizados.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">React</span>
-                                <span class="tech-chip">TMDB API</span>
-                                <span class="tech-chip">Vercel</span>
-                            </div>
-                            <a href="https://cine-list-zeta.vercel.app/" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 5 -->
-                    <article class="project-card reveal theme-orange">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>site-cozinha.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/sitecozinha.png" alt="Tela inicial do Site Cozinha">
-                                </div>
-                            </div>
-                            <span class="project-card-index">05</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · Institucional</span>
-                                <h3 class="project-card-title">Site Cozinha</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Site fictício desenvolvido para um restaurante especializado em pratos típicos,
-                                apresentando cardápio ilustrado, seções institucionais e uma identidade visual
-                                acolhedora, com foco em tipografia, composição e uma navegação leve entre as seções.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">HTML5</span>
-                                <span class="tech-chip">CSS3</span>
-                                <span class="tech-chip">JavaScript</span>
-                            </div>
-                            <a href="https://site-cozinha-tau.vercel.app/" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 6 -->
-                    <article class="project-card reveal theme-purple">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>e-commerce.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/ecommerce.png" alt="Tela inicial da loja Ecommerce">
-                                </div>
-                            </div>
-                            <span class="project-card-index">06</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · E-commerce</span>
-                                <h3 class="project-card-title">Ecommerce</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Loja fictícia de eletrônicos e dispositivos, com catálogo de produtos organizado por
-                                categorias, exibição de preços e especificações, carrinho de compras e simulação de
-                                checkout — construída com foco em uma experiência de navegação fluida e responsiva.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">Vue.js</span>
-                                <span class="tech-chip">Vite</span>
-                                <span class="tech-chip">JavaScript</span>
-                                <span class="tech-chip">CSS3</span>
-                            </div>
-                            <a href="https://e-commerce-xi-lac.vercel.app/" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 7 -->
-                    <article class="project-card reveal theme-cyan">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>calculadora-imc.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/calculadoraimc.png" alt="Tela inicial da Calculadora IMC">
-                                </div>
-                            </div>
-                            <span class="project-card-index">07</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · Saúde & Bem-estar</span>
-                                <h3 class="project-card-title">Calculadora IMC</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Calculadora simples e direta para o cálculo do Índice de Massa Corporal, com
-                                validação dos dados inseridos e classificação automática do resultado — abaixo do
-                                peso, peso normal, sobrepeso ou obesidade — em uma interface rápida e intuitiva.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">HTML5</span>
-                                <span class="tech-chip">CSS3</span>
-                                <span class="tech-chip">JavaScript</span>
-                            </div>
-                            <a href="https://edersonsouzaa.github.io/Calculadora-IMC/" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 8 -->
-                    <article class="project-card reveal theme-indigo">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>rpgconnect.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/rpg.png" alt="Tela inicial do RPGConnect">
-                                </div>
-                            </div>
-                            <span class="project-card-index">08</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · RPG & Board Games</span>
-                                <h3 class="project-card-title">RPGConnect</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Plataforma completa e profissional desenvolvida para jogadores de RPG de mesa e
-                                entusiastas de board games. O sistema conecta jogadores a locais físicos, permite a
-                                formação de grupos via chat em tempo real e oferece um sistema de progressão de
-                                personagem (XP) integrado — com scripts próprios de limpeza automática de portas
-                                (5173, 8080) para manter o ambiente de desenvolvimento estável.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">React.js + Vite</span>
-                                <span class="tech-chip">Leaflet</span>
-                                <span class="tech-chip">Framer Motion</span>
-                                <span class="tech-chip">Bootstrap</span>
-                                <span class="tech-chip">Vanilla CSS</span>
-                                <span class="tech-chip">Node.js</span>
-                                <span class="tech-chip">Express</span>
-                                <span class="tech-chip">Socket.io</span>
-                            </div>
-                            <a href="https://github.com/EdersonSouzaa/RPGConnect" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 9 -->
-                    <article class="project-card reveal theme-amber">
-                        <div class="project-card-visual has-photo">
-                            <div class="visual-grid-lines"></div>
-                            <div class="visual-glow"></div>
-                            <div class="visual-browser-frame">
-                                <div class="browser-frame-bar">
-                                    <span class="chrome-dots">
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                        <span class="chrome-dot"></span>
-                                    </span>
-                                    <span class="chrome-url"><i data-lucide="lock" class="chrome-lock"></i>alexandria.app</span>
-                                </div>
-                                <div class="browser-frame-screen">
-                                    <img src="./assets/alexandria.png" alt="Tela inicial do aplicativo Alexandria">
-                                </div>
-                            </div>
-                            <span class="project-card-index">09</span>
-                        </div>
-                        <div class="project-card-body">
-                            <div class="project-card-head">
-                                <span class="project-card-kicker">Web App · Comunidade de Leitura</span>
-                                <h3 class="project-card-title">Alexandria</h3>
-                            </div>
-                            <p class="project-card-desc">
-                                Um "Goodreads" pessoal, gratuito e em português: organize o que está lendo, já leu
-                                e quer ler a seguir, escreva avaliações com nota e resenha, troque ideias com outros
-                                leitores e evolua através de um sistema de XP, níveis e conquistas — com catálogo
-                                alimentado pela Open Library, sem depender de bases fechadas ou pagas.
-                            </p>
-                            <div class="project-card-techs">
-                                <span class="tech-chip">React</span>
-                                <span class="tech-chip">Vite</span>
-                                <span class="tech-chip">Node.js</span>
-                                <span class="tech-chip">Express</span>
-                                <span class="tech-chip">Supabase</span>
-                                <span class="tech-chip">PostgreSQL</span>
-                                <span class="tech-chip">Open Library API</span>
-                            </div>
-                            <a href="https://alexandria-ederson-s-projects.vercel.app/" target="_blank"
-                                rel="noopener noreferrer" class="project-card-link">
-                                Ver Projeto <i data-lucide="arrow-up-right" class="icon-sm"></i>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="skills section">
-            <div class="container">
-                <div class="section-meta reveal">
-                    <span class="meta-num">§ 04</span>
-                    <span class="meta-name">Stack / Tecnologias Dominadas</span>
-                </div>
-
-                <header class="section-header reveal">
-                    <span class="eyebrow">Habilidades</span>
-                    <h2 class="section-title">Meu kit de ferramentas para <em class="serif-italic">trazer ideias à
-                            vida</em>.</h2>
-                </header>
-
-                <div class="skills-grid reveal">
-                    <!-- Column 1: Front-end Core -->
-                    <div class="skills-col">
-                        <div class="skills-col-head">Front-end Core</div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="atom"></i></div>
-                                <span class="skill-name">React (Hooks, Context)</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="code-2"></i></div>
-                                <span class="skill-name">JavaScript ES6+</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="file-code-2"></i></div>
-                                <span class="skill-name">HTML5 & CSS3</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 2: Estilização & Responsividade -->
-                    <div class="skills-col">
-                        <div class="skills-col-head">Estilização & UI</div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="layers"></i></div>
-                                <span class="skill-name">CSS Modules</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="wind"></i></div>
-                                <span class="skill-name">Tailwind CSS</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="smartphone"></i></div>
-                                <span class="skill-name">Design Responsivo</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 3: UI/UX & Prototipagem -->
-                    <div class="skills-col">
-                        <div class="skills-col-head">UI/UX & Design</div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="palette"></i></div>
-                                <span class="skill-name">Figma (Prototipagem)</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="eye"></i></div>
-                                <span class="skill-name">UX Guidelines</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="accessibility"></i></div>
-                                <span class="skill-name">Acessibilidade Básica</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 4: Ferramentas & Infra -->
-                    <div class="skills-col">
-                        <div class="skills-col-head">Ferramentas & Infra</div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="git-branch"></i></div>
-                                <span class="skill-name">Git & GitHub</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="terminal"></i></div>
-                                <span class="skill-name">Node.js (Básico)</span>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon-wrap"><i data-lucide="database"></i></div>
-                                <span class="skill-name">Supabase / SQL</span>
-                            </div>
-                        </div>
+        <section class="sec" id="trajetoria" aria-labelledby="t-traj">
+            <div class="wrap jornada">
+                <div class="jornada-topo">
+                    <h2 id="t-traj">Trajetória e <em>experiências</em></h2>
+                    <p>Os trabalhos, os projetos e a competição que me trouxeram até aqui.</p>
+                    <div class="certs">
+                        <h3>Certificados</h3>
+                        <ul>
+                            <li><i class="tile"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7.5 5-2.7 5 2.7-1.5-7.5"/></svg></i><div><b>Imersão Front-End</b><span>Alura</span></div></li>
+                            <li><i class="tile"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg></i><div><b>EF SET English Certificate</b><span>Certificado de inglês</span></div></li>
+                        </ul>
                     </div>
                 </div>
+                <ol class="trilha">
+                    <li class="passo">
+                        <span class="no"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span>
+                        <article class="card">
+                            <div class="p-topo"><h3>Desenvolvedor de Sistemas</h3><span class="quando"><time datetime="2024">2024</time> a <time datetime="2025">2025</time></span></div>
+                            <p class="kind">SmartLav, consultoria e sistema para lavanderias</p>
+                            <p class="contexto">Trabalhei em um sistema de gestão feito para dar agilidade à rotina das lavanderias. O maior desafio era reduzir o tempo de cadastro das peças de roupa.</p>
+                            <ul class="feitos"><li>Mapeei as necessidades dos funcionários para definir o que o sistema precisava resolver.</li><li>Desenvolvi as interfaces, os componentes e os fluxos de automação na plataforma Bubble.</li><li>Desenhei uma jornada com poucos cliques e alertas visuais, que deixou o trabalho mais rápido e com menos erros.</li></ul>
+                            <div class="p-fim"><ul class="tags"><li>Bubble</li><li>No-code</li><li>UX/UI</li><li>Automação</li><li>Banco de dados</li></ul></div>
+                        </article>
+                    </li>
+                    <li class="passo">
+                        <span class="no"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3Z"/><path d="M12 7.5 16.5 15h-9Z"/></svg></span>
+                        <article class="card">
+                            <div class="p-topo"><h3>Desenvolvedor front&#8288;-&#8288;end e UI designer</h3><span class="quando">Projeto</span></div>
+                            <p class="kind">RPGConnect</p>
+                            <p class="contexto">Idealizei uma plataforma para quem joga RPG de mesa e jogos de tabuleiro em Fortaleza encontrar gente e lugar para jogar. Cuidei da ideia, do design e do código.</p>
+                            <ul class="feitos"><li>Prototipei o chat e os mapas em alta fidelidade no Figma antes de partir para o React.</li><li>Criei um mapa com 20 locais da cidade, com filtros e rota, e um chat em tempo real com conversas privadas e grupos.</li><li>Programei a ficha do personagem, que evolui com XP, e as regras de pontuação no servidor em Node.js.</li></ul>
+                            <div class="p-fim"><ul class="tags"><li>React</li><li>JavaScript</li><li>Figma</li><li>Node.js</li><li>Socket.IO</li></ul><a class="p-link" href="projetos/rpgconnect.html">Ver o projeto<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div>
+                        </article>
+                    </li>
+                    <li class="passo">
+                        <span class="no"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M11 18h2"/></svg></span>
+                        <article class="card">
+                            <div class="p-topo"><h3>Designer de interface (UI)</h3><span class="quando">Projeto acadêmico</span></div>
+                            <p class="kind">Aplicativo móvel</p>
+                            <p class="contexto">Fui responsável pela parte visual do protótipo de um aplicativo móvel, da primeira ideia à navegação completa entre as telas.</p>
+                            <ul class="feitos"><li>Organizei a arquitetura de informação: o que aparece em cada tela e em que ordem de importância.</li><li>Desenhei os fluxos de navegação, com o caminho da pessoa de uma tela à outra.</li><li>Criei os componentes de interface no Figma, para manter o mesmo visual em todo o aplicativo.</li></ul>
+                            <div class="p-fim"><ul class="tags"><li>Figma</li><li>UI</li><li>Prototipação</li><li>Arquitetura de informação</li></ul></div>
+                        </article>
+                    </li>
+                    <li class="passo">
+                        <span class="no"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg></span>
+                        <article class="card">
+                            <div class="p-topo"><h3>Competição de robótica</h3><span class="quando">Competição</span></div>
+                            <p class="kind">Carrinho autônomo com Arduino</p>
+                            <p class="contexto">Participei com um protótipo de veículo que anda sozinho, guiado pelo código gravado no Arduino. O projeto uniu programação e eletrônica.</p>
+                            <ul class="feitos"><li>Programei a lógica que decide os movimentos do carrinho.</li><li>Montei os circuitos e liguei os componentes à placa.</li><li>Disputei pequenos campeonatos, em que o código e a montagem eram testados na prática.</li></ul>
+                            <div class="p-fim"><ul class="tags"><li>Arduino</li><li>Lógica de programação</li><li>Circuitos</li><li>Robótica</li></ul></div>
+                        </article>
+                    </li>
+                    <li class="passo">
+                        <span class="no"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg></span>
+                        <article class="card">
+                            <div class="p-topo"><h3>Consultoria e implantação de sistemas</h3><span class="quando agora">Atualmente</span></div>
+                            <p class="kind" translate="no">ESoluções</p>
+                            <p class="contexto">Hoje trabalho na ESoluções, empresa que presta serviços de consultoria e implantação de sistemas e aplicações para lavanderias, confecções e construtoras.</p>
+                            <ul class="feitos"><li>Desenvolvo o PainelDeObras, sistema que reúne medições, diários de campo, equipes e custos das construtoras em um só painel.</li><li>Cuido da construção das páginas, focando em melhorias de design.</li><li>Sigo o método da casa: entender o processo primeiro, para só depois desenvolver e implantar o sistema.</li></ul>
+                            <div class="p-fim"><ul class="tags"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Implantação</li></ul><a class="p-link fora" href="https://esolucoesconsultoria.com.br/" target="_blank" rel="noopener noreferrer">Visitar o site<span class="sr"> da ESoluções, em nova aba</span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div>
+                        </article>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Services Section -->
-        <section class="services section">
-            <div class="container">
-                <div class="section-meta reveal">
-                    <span class="meta-num">§ 05</span>
-                    <span class="meta-name">Serviços / O que posso entregar</span>
+        <section class="sec" id="projetos" aria-labelledby="t-proj">
+            <div class="fundo" aria-hidden="true"><canvas class="luz"></canvas></div>
+            <div class="wrap">
+                <div class="proj-topo">
+                    <h2 id="t-proj">Aplicações reais, <em>pensadas de ponta a ponta</em></h2>
+                    <p>Clique em um projeto para conhecer o objetivo, as telas e o link.</p>
                 </div>
-
-                <header class="section-header reveal">
-                    <span class="eyebrow">Soluções</span>
-                    <h2 class="section-title">Pronto para impulsionar <em class="serif-italic">sua equipe</em>.</h2>
-                </header>
-
-                <div class="services-grid">
-                    <!-- Service 1 -->
-                    <div class="service-card reveal">
-                        <span class="service-num">01 /</span>
-                        <div class="service-icon"><i data-lucide="laptop"></i></div>
-                        <h3 class="service-card-title">Desenvolvimento React & JS</h3>
-                        <p class="service-card-description">
-                            Criação de componentes performáticos, modulares e reutilizáveis. Integração com APIs
-                            externas e lógica de estados robusta.
-                        </p>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card reveal">
-                        <span class="service-num">02 /</span>
-                        <div class="service-icon"><i data-lucide="pen-tool"></i></div>
-                        <h3 class="service-card-title">Design de Interfaces & UX</h3>
-                        <p class="service-card-description">
-                            Desenho de wireframes, fluxos de navegação e layouts interativos de alta fidelidade no
-                            Figma, garantindo a sinergia entre design e código.
-                        </p>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card reveal">
-                        <span class="service-num">03 /</span>
-                        <div class="service-icon"><i data-lucide="smartphone"></i></div>
-                        <h3 class="service-card-title">Desenvolvimento Responsivo</h3>
-                        <p class="service-card-description">
-                            Construção de páginas que funcionam de forma impecável em smartphones, tablets e desktops de
-                            qualquer tamanho.
-                        </p>
-                    </div>
-
-                    <!-- Service 4 -->
-                    <div class="service-card reveal">
-                        <span class="service-num">04 /</span>
-                        <div class="service-icon"><i data-lucide="server-crash"></i></div>
-                        <h3 class="service-card-title">Integração BaaS / Serverless</h3>
-                        <p class="service-card-description">
-                            Configuração e integração rápida com Supabase, Firebase ou REST APIs, reduzindo o tempo de
-                            entrega de MVPs funcionais.
-                        </p>
-                    </div>
-                </div>
+                <ul class="grade">
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/alexandria.webp" width="1800" height="1125" alt="Página inicial do Alexandria, com o livro Dom Casmurro em destaque" loading="lazy"></div></div>
+                        <h3><a href="projetos/alexandria.html"><span translate="no">Alexandria</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Comunidade de leitura em português</p>
+                        <p class="desc">Estante pessoal, resenhas com nota, conversa entre leitores e conquistas por XP.</p>
+                        <ul class="tags" translate="no"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>PostgreSQL</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="phone"><img src="./assets/otimizadas/elasegura.webp" width="301" height="650" alt="Tela inicial do ElaSegura: mapa com a localização atual e ações rápidas" loading="lazy"></div><div class="phone"><img src="./assets/otimizadas/elasegura-entrada.webp" width="660" height="1342" alt="Tela de boas-vindas do ElaSegura" loading="lazy"></div></div>
+                        <h3><a href="projetos/elasegura.html"><span translate="no">ElaSegura</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">App mobile de segurança para mulheres</p>
+                        <p class="desc">Localização em tempo real, áreas de risco no mapa e alertas com poucos toques.</p>
+                        <ul class="tags" translate="no"><li>React Native</li><li>Expo Router</li><li>TypeScript</li><li>Leaflet</li><li>Firebase</li><li>Node.js</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/rpg.webp" width="1440" height="900" alt="Página inicial do RPGConnect, com o título Encontre sua party, caixas de jogos e dados coloridos" loading="lazy"></div></div>
+                        <h3><a href="projetos/rpgconnect.html"><span translate="no">RPGConnect</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">RPG de mesa e board games</p>
+                        <p class="desc">Mapa de locais para jogar, chat em tempo real e personagem que evolui com XP.</p>
+                        <ul class="tags" translate="no"><li>React</li><li>Vite</li><li>Leaflet</li><li>Framer Motion</li><li>Node.js</li><li>Socket.io</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="phone"><img src="./assets/otimizadas/fluxofinancas.webp" width="338" height="685" alt="Visão geral do FluxoFinanças, com receitas e despesas do mês" loading="lazy"></div><div class="phone"><img src="./assets/otimizadas/fluxofinancas-entrada.webp" width="660" height="1342" alt="Tela de entrada do FluxoFinanças" loading="lazy"></div></div>
+                        <h3><a href="projetos/fluxofinancas.html"><span translate="no">FluxoFinanças</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Controle financeiro para web e mobile</p>
+                        <p class="desc">Despesas por categoria e recebimentos reunidos em uma visão clara do mês.</p>
+                        <ul class="tags" translate="no"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>Node.js</li><li>Express</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/ecommerce.webp" width="1440" height="900" alt="Página inicial da loja FastStore, com um MacBook Air em destaque" loading="lazy"></div></div>
+                        <h3><a href="projetos/ecommerce.html"><span translate="no">Ecommerce</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Loja fictícia de eletrônicos</p>
+                        <p class="desc">Catálogo por categoria, carrinho de compras e simulação de checkout.</p>
+                        <ul class="tags" translate="no"><li>React</li><li>Vite</li><li>React Router</li><li>Framer Motion</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="phone"><img src="./assets/otimizadas/cinelist.webp" width="300" height="692" alt="Catálogo do CineList, com busca, categorias e filmes avaliados" loading="lazy"></div><div class="phone"><img src="./assets/otimizadas/cinelist-entrada.webp" width="660" height="1342" alt="Tela de entrada do CineList" loading="lazy"></div></div>
+                        <h3><a href="projetos/cinelist.html"><span translate="no">CineList</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Catálogo de filmes e séries</p>
+                        <p class="desc">Busca, tendências e favoritos, com avaliações e lançamentos da API do TMDB.</p>
+                        <ul class="tags" translate="no"><li>React</li><li>TMDB API</li><li>Vercel</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/sitecozinha.webp" width="1600" height="1000" alt="Página inicial do Site Cozinha, com pratos vistos de cima" loading="lazy"></div></div>
+                        <h3><a href="projetos/site-cozinha.html"><span translate="no">Site Cozinha</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Restaurante fictício</p>
+                        <p class="desc">Cardápio ilustrado e seções institucionais com navegação leve.</p>
+                        <ul class="tags" translate="no"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/mininetflix.webp" width="1440" height="900" alt="Tela do MiniNetflix, com fileiras de séries" loading="lazy"></div></div>
+                        <h3><a href="projetos/mininetflix.html"><span translate="no">MiniNetflix</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Estudo de interface de streaming</p>
+                        <p class="desc">Clone feito para treinar código limpo e componentização visual.</p>
+                        <ul class="tags" translate="no"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                    <li class="card proj">
+                        <div class="capa"><div class="win"><img src="./assets/otimizadas/calculadoraimc.webp" width="1600" height="1000" alt="Calculadora IMC, com campos de peso e altura" loading="lazy"></div></div>
+                        <h3><a href="projetos/calculadora-imc.html"><span translate="no">Calculadora IMC</span><span class="sr">, ver detalhes do projeto</span></a></h3>
+                        <p class="kind">Saúde e bem-estar</p>
+                        <p class="desc">Valida os dados inseridos e classifica o resultado automaticamente.</p>
+                        <ul class="tags" translate="no"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+                        <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact section">
-            <div class="container">
-                <div class="section-meta reveal">
-                    <span class="meta-num">§ 06</span>
-                    <span class="meta-name">Contato / Contact</span>
+        <section class="sec" id="tecnologias" aria-labelledby="t-tec">
+            <div class="wrap">
+                <h2 id="t-tec">Meu kit de ferramentas para <em>trazer ideias à vida</em></h2>
+                <div class="kits"><div class="card kit"><h3>Front-end</h3><ul><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-react"/></svg></i><div><b>React</b><span>Hooks, componentização e Context API</span></div></li><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-javascript"/></svg></i><div><b>JavaScript ES6+</b><span>Promises, async/await e métodos de array</span></div></li><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-html5"/></svg></i><div><b>HTML5 e CSS3</b><span>Flexbox, Grid e variáveis</span></div></li></ul></div><div class="card kit"><h3>Back-end</h3><ul><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-javascript"/></svg></i><div><b>JavaScript</b><span>Lógica e regras no servidor</span></div></li><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-nodedotjs"/></svg></i><div><b>Node.js</b><span>Fundamentos de back&#8288;-&#8288;end</span></div></li><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-supabase"/></svg></i><div><b>Supabase e SQL</b><span>Autenticação e banco relacional básico</span></div></li></ul></div><div class="card kit"><h3>Design</h3><ul><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-figma"/></svg></i><div><b>Figma</b><span>Wireframes, protótipos e componentes</span></div></li><li><i class="tile"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i><div><b>Diretrizes de UX</b><span>Design systems e acessibilidade básica</span></div></li></ul></div><div class="card kit"><h3>Ferramentas</h3><ul><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg></i><div><b>Git</b><span>Branches e histórico de versões</span></div></li><li><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></i><div><b>GitHub</b><span>Repositórios e pull requests</span></div></li></ul></div></div>
+            </div>
+        </section>
+
+        <section class="sec" id="servicos" aria-labelledby="t-serv">
+            <div class="wrap">
+                <div class="proj-topo">
+                    <h2 id="t-serv">Pronto para impulsionar <em>sua equipe</em></h2>
+                    <p>O mesmo exemplo em cada etapa, do rascunho ao site no ar.</p>
                 </div>
-
-                <div class="contact-card-main reveal">
-                    <div class="contact-intro">
-                        <div class="contact-marker">
-                            <span class="contact-dot"></span>
-                            FALE COMIGO
+                <div class="etapas">
+                    <div class="palco" aria-hidden="true"><canvas class="luz"></canvas></div>
+                    <article class="etapa">
+                        <div class="etapa-txt">
+                            <h3>Design de interfaces e protótipos</h3>
+                            <p>Wireframes, fluxos de navegação e layouts de alta fidelidade no Figma.</p>
+                            <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                            <button class="abrir" type="button" aria-pressed="true" aria-controls="cena-design"><span class="sr">Ver exemplo: Design de interfaces e protótipos</span></button>
                         </div>
-                        <h3>Que tal darmos o <em class="serif-italic">próximo passo juntos</em>?</h3>
-                        <p>
-                            Seja para uma vaga de estágio no seu time de desenvolvimento, uma oportunidade júnior ou um
-                            projeto sob demanda, estou pronto para somar esforços e escrever código de valor. Entre em
-                            contato por um dos canais ao lado e vamos conversar.
-                        </p>
-                    </div>
-
-                    <div class="contact-channels">
-                        <!-- Channel: WhatsApp -->
-                        <a href="https://wa.me/5585996969709" target="_blank" rel="noopener noreferrer"
-                            class="channel-row whatsapp-row">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide-icon">
-                                    <path
-                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-lbl">WhatsApp</span>
-                                <span class="channel-val">+55 (85) 98986-0696</span>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="channel-arrow">
-                                <line x1="7" y1="17" x2="17" y2="7" />
-                                <polyline points="7 7 17 7 17 17" />
-                            </svg>
-                        </a>
-
-                        <!-- Channel: E-mail -->
-                        <a href="mailto:edersonsouza662@gmail.com" class="channel-row email-row">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide-icon">
-                                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-lbl">E-mail</span>
-                                <span class="channel-val">edersonsouza662@gmail.com</span>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="channel-arrow">
-                                <line x1="7" y1="17" x2="17" y2="7" />
-                                <polyline points="7 7 17 7 17 17" />
-                            </svg>
-                        </a>
-
-                        <!-- Channel: LinkedIn -->
-                        <a href="https://www.linkedin.com/in/ederson-souza-baa675341/" target="_blank"
-                            rel="noopener noreferrer" class="channel-row linkedin-row">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide-icon">
-                                    <path
-                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                                    <rect width="4" height="12" x="2" y="9" />
-                                    <circle cx="4" cy="4" r="2" />
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-lbl">LinkedIn</span>
-                                <span class="channel-val">linkedin.com/in/ederson-souza-baa675341/</span>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="channel-arrow">
-                                <line x1="7" y1="17" x2="17" y2="7" />
-                                <polyline points="7 7 17 7 17 17" />
-                            </svg>
-                        </a>
-
-                        <!-- Channel: GitHub -->
-                        <a href="https://github.com/EdersonSouzaa" target="_blank" rel="noopener noreferrer"
-                            class="channel-row github-row">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide-icon">
-                                    <path
-                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-lbl">GitHub</span>
-                                <span class="channel-val">github.com/EdersonSouzaa</span>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="channel-arrow">
-                                <line x1="7" y1="17" x2="17" y2="7" />
-                                <polyline points="7 7 17 7 17 17" />
-                            </svg>
-                        </a>
-                    </div>
+                        <div class="cena" id="cena-design">
+                            <div class="mock" role="img" aria-label="Cartão de resumo financeiro em duas etapas: rascunho em linhas e interface pronta"><div class="resumo wire"><div class="r-topo"><b>Resumo do mês</b><span>Julho</span></div><strong>R$&nbsp;1.350,00</strong><div class="r-barras"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:60%"></i><i style="--h:74%"></i></div><div class="r-botao">Adicionar despesa</div></div><div class="resumo done"><div class="r-topo"><b>Resumo do mês</b><span>Julho</span></div><strong>R$&nbsp;1.350,00</strong><div class="r-barras"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:60%"></i><i style="--h:74%"></i></div><div class="r-botao">Adicionar despesa</div></div></div>
+                            <label class="range">Arraste do rascunho à interface<input type="range" id="mix" min="0" max="100" value="55"></label>
+                        </div>
+                    </article>
+                    <article class="etapa">
+                        <div class="etapa-txt">
+                            <h3>Desenvolvimento em React</h3>
+                            <p>Componentes modulares e reutilizáveis, integração com APIs externas e controle de estado.</p>
+                            <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                            <button class="abrir" type="button" aria-pressed="false" aria-controls="cena-react"><span class="sr">Ver exemplo: Desenvolvimento em React</span></button>
+                        </div>
+                        <div class="cena" id="cena-react">
+                            <div class="par" role="img" aria-label="Código de um componente em React e o cartão de resumo que ele gera"><pre class="code" translate="no"><code><u>function</u> <s>Resumo</s>({ total, dias }) {
+  <u>return</u> (
+    &lt;<s>Card</s>&gt;
+      &lt;<s>Titulo</s>&gt;Resumo do mês&lt;/<s>Titulo</s>&gt;
+      &lt;<s>Valor</s>&gt;{total}&lt;/<s>Valor</s>&gt;
+      &lt;<s>Barras</s> <q>dados</q>={dias} /&gt;
+      &lt;<s>Botao</s>&gt;Adicionar despesa&lt;/<s>Botao</s>&gt;
+    &lt;/<s>Card</s>&gt;
+  );
+}</code></pre><div class="resumo "><div class="r-topo"><b>Resumo do mês</b><span>Julho</span></div><strong>R$&nbsp;1.350,00</strong><div class="r-barras"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:60%"></i><i style="--h:74%"></i></div><div class="r-botao">Adicionar despesa</div></div></div>
+                        </div>
+                    </article>
+                    <article class="etapa">
+                        <div class="etapa-txt">
+                            <h3>Integração com Supabase e Firebase</h3>
+                            <p>BaaS e REST APIs configurados para colocar MVPs funcionais no ar mais rápido.</p>
+                            <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                            <button class="abrir" type="button" aria-pressed="false" aria-controls="cena-dados"><span class="sr">Ver exemplo: Integração com Supabase e Firebase</span></button>
+                        </div>
+                        <div class="cena" id="cena-dados">
+                            <div class="par" role="img" aria-label="Consulta ao banco no Supabase e a lista de despesas que ela devolve"><pre class="code" translate="no"><code><u>const</u> { data } = <u>await</u> supabase
+  .<s>from</s>(<q>'despesas'</q>)
+  .<s>select</s>(<q>'titulo, valor'</q>)
+  .<s>order</s>(<q>'valor'</q>, { ascending: <u>false</u> })
+  .<s>limit</s>(<q>4</q>);</code></pre><div class="lista"><div class="l-topo">Maiores despesas</div><div><span>Moradia</span><b>R$&nbsp;620,00</b></div><div><span>Mercado</span><b>R$&nbsp;410,00</b></div><div><span>Transporte</span><b>R$&nbsp;190,00</b></div><div><span>Lazer</span><b>R$&nbsp;130,00</b></div><div class="l-total"><span>Total</span><b>R$&nbsp;1.350,00</b></div></div></div>
+                        </div>
+                    </article>
+                    <article class="etapa">
+                        <div class="etapa-txt">
+                            <h3>Páginas responsivas</h3>
+                            <p>Layouts mobile-first que funcionam bem em smartphones, tablets e desktops de qualquer tamanho.</p>
+                            <span class="ir" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+                            <button class="abrir" type="button" aria-pressed="false" aria-controls="cena-responsivo"><span class="sr">Ver exemplo: Páginas responsivas</span></button>
+                        </div>
+                        <div class="cena" id="cena-responsivo">
+                            <div class="dupla" role="img" aria-label="A mesma página no computador, em duas colunas, e no celular, em uma coluna"><div class="app"><div class="resumo "><div class="r-topo"><b>Resumo do mês</b><span>Julho</span></div><strong>R$&nbsp;1.350,00</strong><div class="r-barras"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:60%"></i><i style="--h:74%"></i></div><div class="r-botao">Adicionar despesa</div></div><div class="lista"><div class="l-topo">Maiores despesas</div><div><span>Moradia</span><b>R$&nbsp;620,00</b></div><div><span>Mercado</span><b>R$&nbsp;410,00</b></div><div><span>Transporte</span><b>R$&nbsp;190,00</b></div><div><span>Lazer</span><b>R$&nbsp;130,00</b></div><div class="l-total"><span>Total</span><b>R$&nbsp;1.350,00</b></div></div></div><div class="phone"><div class="app"><div class="resumo "><div class="r-topo"><b>Resumo do mês</b><span>Julho</span></div><strong>R$&nbsp;1.350,00</strong><div class="r-barras"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:60%"></i><i style="--h:74%"></i></div><div class="r-botao">Adicionar despesa</div></div><div class="lista"><div class="l-topo">Maiores despesas</div><div><span>Moradia</span><b>R$&nbsp;620,00</b></div><div><span>Mercado</span><b>R$&nbsp;410,00</b></div><div><span>Transporte</span><b>R$&nbsp;190,00</b></div><div><span>Lazer</span><b>R$&nbsp;130,00</b></div><div class="l-total"><span>Total</span><b>R$&nbsp;1.350,00</b></div></div></div></div></div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-mega">
-                Éderson <em class="serif-italic">Façanha</em>
-            </div>
-
-            <div class="footer-bottom">
-                <div class="footer-brand">
-                    <span class="footer-logo">EF.</span>
-                    <div class="footer-brand-info">
-                        <strong>Éderson Façanha</strong>
-                        <span>Desenvolvedor Front-end | Cursando ADS</span>
-                    </div>
-                </div>
-                <p class="copyright">
-                    © 2026 Éderson Façanha. Desenvolvido com foco em UI/UX e código limpo. Todos os direitos reservados.
-                </p>
-                <div class="footer-socials">
-                    <a href="https://github.com/EdersonSouzaa" target="_blank" rel="noopener noreferrer"
-                        aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                            <path d="M9 18c-4.51 2-5-2-7-2" />
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ederson-souza-baa675341/" target="_blank"
-                        rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                            <rect width="4" height="12" x="2" y="9" />
-                            <circle cx="4" cy="4" r="2" />
-                        </svg>
-                    </a>
-                    <a href="https://wa.me/5585996969709" target="_blank" rel="noopener noreferrer"
-                        aria-label="WhatsApp">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
+    <footer class="fim" id="contato">
+        <canvas class="luz" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <h2>Que tal darmos o <em>próximo passo juntos</em>?</h2>
+            <p class="lead">Para uma vaga de estágio, uma oportunidade júnior ou um projeto sob demanda, me chame por um destes canais.</p>
+            <ul class="canais"><li><a class="card canal" href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer"><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></i><span>WhatsApp</span><b>(85) 98986-0696</b><small>Vamos conversar no chat</small><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li><li><a class="card canal" href="mailto:edersonsouza662@gmail.com"><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-gmail"/></svg></i><span>E-mail</span><b>edersonsouza662@gmail.com</b><small>Enviar proposta ou mensagem</small><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li><li><a class="card canal" href="https://www.linkedin.com/in/ederson-facanha/" target="_blank" rel="noopener noreferrer"><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></i><span>LinkedIn</span><b>ederson-facanha</b><small>Conectar no perfil profissional</small><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li><li><a class="card canal" href="https://github.com/EdersonSouzaa" target="_blank" rel="noopener noreferrer"><i class="tile"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></i><span>GitHub</span><b>EdersonSouzaa</b><small>Ver repositórios e commits</small><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li></ul>
+            <p class="assina" translate="no" aria-hidden="true">Éderson Façanha</p>
+            <p class="copy">© 2027 Éderson Façanha. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Lucide Icons & Main Script -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="script.js"></script>
+    <script src="comum.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>

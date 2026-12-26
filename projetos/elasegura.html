@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ElaSegura | Projeto de Éderson Façanha</title>
+    <meta name="description" content="Um aplicativo de proteção para mulheres, com botão de SOS, contatos de confiança e um mapa colaborativo das áreas de risco.">
+    <meta name="theme-color" content="#050506">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="ElaSegura, projeto de Éderson Façanha">
+    <meta property="og:description" content="Um aplicativo de proteção para mulheres, com botão de SOS, contatos de confiança e um mapa colaborativo das áreas de risco.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../projeto.css">
+</head>
+
+<body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+    <header class="nav">
+        <a href="../index.html" class="brand" translate="no" aria-label="Éderson Façanha, voltar ao início">EF<span>.</span></a>
+        <nav id="menu" aria-label="Principal">
+            <a href="../index.html#sobre">Sobre</a>
+            <a href="../index.html#trajetoria">Trajetória</a>
+            <a href="../index.html#projetos" aria-current="true">Projetos</a>
+            <a href="../index.html#tecnologias">Tecnologias</a>
+            <a href="../index.html#servicos">Serviços</a>
+            <a href="../index.html#contato">Contato</a>
+        </nav>
+        <a class="btn btn-s" href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Falar no WhatsApp</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero">
+            <canvas class="luz" aria-hidden="true"></canvas>
+            <div class="wrap">
+                <a class="voltar" href="../index.html#projetos"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Todos os projetos</a>
+                <h1 translate="no">ElaSegura</h1>
+                <p class="tipo">App mobile de segurança para mulheres</p>
+                <p class="lead">Um aplicativo de proteção para mulheres, com botão de SOS, contatos de confiança e um mapa colaborativo das áreas de risco.</p>
+                <div class="vitrine trio"><div class="phone"><img src="../assets/projetos/elasegura-boas-vindas.webp" width="443" height="792" alt="Tela de boas-vindas do ElaSegura"></div><div class="phone"><img src="../assets/otimizadas/elasegura.webp" width="301" height="650" alt="Tela inicial do ElaSegura: mapa com a localização atual e ações rápidas"></div><div class="phone"><img src="../assets/projetos/elasegura-sos.webp" width="445" height="791" alt="Tela de SOS do ElaSegura"></div></div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-sobre">
+            <div class="wrap bento">
+                <div class="sobre c7">
+                    <h2 id="t-sobre">Sobre o <em>projeto</em></h2>
+                    <p>O ElaSegura nasceu como projeto de extensão universitária, feito em equipe. Ele deixa a poucos toques o que mais importa em uma emergência: pedir ajuda, avisar quem é de confiança e mostrar onde você está.</p>
+                    <p>O mapa é construído pela comunidade. Cada relato pode ser confirmado ou contestado por outras pessoas, o que ajuda a separar informação confiável de relatos falsos.</p>
+                </div>
+                <div class="card objetivo c5">
+                    <h3>Objetivo</h3>
+                    <p>Promover a segurança das mulheres por meio da tecnologia, com um app que responda rápido, seja discreto e funcione até sem internet.</p>
+                    <dl>
+                        <div><dt>Onde funciona</dt><dd>Android, iOS e navegador</dd></div>
+                        <div><dt>Como foi feito</dt><dd>Projeto de extensão universitária, feito em equipe</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-func">
+            <div class="wrap">
+                <h2 id="t-func">O que ele <em>faz</em></h2>
+                <ul class="funcs">
+                    <li class="card"><h3>Botão de SOS</h3><p>Registra o alerta com a localização e reúne os contatos de confiança para ligar com um toque.</p></li>
+                    <li class="card"><h3>Mapa colaborativo</h3><p>Ocorrências, áreas seguras e de perigo e pontos de apoio, como delegacias e saúde 24h.</p></li>
+                    <li class="card"><h3>Modo disfarce</h3><p>O app abre como uma calculadora que funciona de verdade. Só entra quem digita o PIN.</p></li>
+                    <li class="card"><h3>Chamada falsa</h3><p>Simula uma ligação recebida para ajudar a sair de uma situação desconfortável.</p></li>
+                    <li class="card"><h3>Alerta silencioso</h3><p>Registra o SOS sem som e sem nada chamativo na tela, apenas com vibração.</p></li>
+                    <li class="card"><h3>Funciona offline</h3><p>As telas abrem com os últimos dados, e os alertas criados sem internet são enviados depois.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-telas">
+            <div class="wrap">
+                <div class="proj-topo">
+                    <h2 id="t-telas">Telas e <em>mockups</em></h2>
+                    <p>Clique em uma tela para ver maior.</p>
+                </div>
+                <div class="telas-p cel n4">
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: Início: mapa e ações rápidas"><span class="phone"><img src="../assets/otimizadas/elasegura.webp" width="301" height="650" alt="Início: mapa e ações rápidas" loading="lazy"></span></button><figcaption>Início: mapa e ações rápidas</figcaption></figure>
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: SOS: pedido de ajuda"><span class="phone"><img src="../assets/projetos/elasegura-sos.webp" width="445" height="791" alt="SOS: pedido de ajuda" loading="lazy"></span></button><figcaption>SOS: pedido de ajuda</figcaption></figure>
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: Sobre: a missão do app"><span class="phone"><img src="../assets/projetos/elasegura-sobre.webp" width="440" height="796" alt="Sobre: a missão do app" loading="lazy"></span></button><figcaption>Sobre: a missão do app</figcaption></figure>
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: Cadastro: criação da conta"><span class="phone"><img src="../assets/projetos/elasegura-cadastro.webp" width="720" height="1464" alt="Cadastro: criação da conta" loading="lazy"></span></button><figcaption>Cadastro: criação da conta</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-tec">
+            <div class="wrap">
+                <h2 id="t-tec">Feito com <em>estas tecnologias</em></h2>
+                <dl class="tecs">
+                    <div><dt translate="no">React Native e Expo</dt><dd>Um só código para Android, iOS e web</dd></div>
+                    <div><dt translate="no">Expo Router</dt><dd>Navegação entre as telas</dd></div>
+                    <div><dt translate="no">TypeScript</dt><dd>Tipagem do código</dd></div>
+                    <div><dt translate="no">Leaflet e OpenStreetMap</dt><dd>Mapa interativo</dd></div>
+                    <div><dt translate="no">Firebase</dt><dd>Login e banco em tempo real, com cache offline</dd></div>
+                    <div><dt translate="no">Vercel Functions</dt><dd>Recuperação de senha por código no e-mail</dd></div>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fim">
+        <canvas class="luz" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <h2>Veja o projeto <em>funcionando</em></h2>
+            <p class="lead">O ElaSegura está publicado. Para usar o app, é preciso criar uma conta.</p>
+            <a class="btn btn-g2" href="https://ela-segura-bice.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o ElaSegura<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><span class="sr">, em nova aba</span></a>
+            <p class="url" translate="no">ela-segura-bice.vercel.app</p>
+            <nav class="vizinhos" aria-label="Outros projetos">
+                <a class="card" href="alexandria.html"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg><span><small>Projeto anterior</small><b translate="no">Alexandria</b></span></a>
+                <a class="card" href="rpgconnect.html"><span><small>Próximo projeto</small><b translate="no">RPGConnect</b></span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+            </nav>
+            <p class="copy">© 2027 Éderson Façanha. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <dialog class="zoom" aria-label="Tela ampliada"><button type="button" aria-label="Fechar">Fechar</button><img src="data:," alt=""><p></p></dialog>
+
+    <script src="../comum.js" defer></script>
+    <script src="../projeto.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MiniNetflix | Projeto de Éderson Façanha</title>
+    <meta name="description" content="Um estudo de interface inspirado na Netflix, com perfis, carrosséis e prévias ao passar o mouse.">
+    <meta name="theme-color" content="#050506">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="MiniNetflix, projeto de Éderson Façanha">
+    <meta property="og:description" content="Um estudo de interface inspirado na Netflix, com perfis, carrosséis e prévias ao passar o mouse.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../projeto.css">
+</head>
+
+<body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+    <header class="nav">
+        <a href="../index.html" class="brand" translate="no" aria-label="Éderson Façanha, voltar ao início">EF<span>.</span></a>
+        <nav id="menu" aria-label="Principal">
+            <a href="../index.html#sobre">Sobre</a>
+            <a href="../index.html#trajetoria">Trajetória</a>
+            <a href="../index.html#projetos" aria-current="true">Projetos</a>
+            <a href="../index.html#tecnologias">Tecnologias</a>
+            <a href="../index.html#servicos">Serviços</a>
+            <a href="../index.html#contato">Contato</a>
+        </nav>
+        <a class="btn btn-s" href="https://wa.me/5585989860696" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Falar no WhatsApp</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero">
+            <canvas class="luz" aria-hidden="true"></canvas>
+            <div class="wrap">
+                <a class="voltar" href="../index.html#projetos"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Todos os projetos</a>
+                <h1 translate="no">MiniNetflix</h1>
+                <p class="tipo">Estudo de interface de streaming</p>
+                <p class="lead">Um estudo de interface inspirado na Netflix, com perfis, carrosséis e prévias ao passar o mouse.</p>
+                <div class="vitrine"><div class="win"><img src="../assets/otimizadas/mininetflix.webp" width="1440" height="900" alt="Catálogo do MiniNetflix, com fileiras de séries"></div><div class="phone"><img src="../assets/projetos/mininetflix-celular.webp" width="720" height="1464" alt="MiniNetflix no celular"></div></div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-sobre">
+            <div class="wrap bento">
+                <div class="sobre c7">
+                    <h2 id="t-sobre">Sobre o <em>projeto</em></h2>
+                    <p>O projeto faz parte dos exercícios de um curso da Alura. A pessoa escolhe um perfil e entra em um catálogo organizado em fileiras, como nos serviços de streaming.</p>
+                    <p>É um estudo sem fins comerciais e sem ligação com a Netflix. Títulos e imagens pertencem aos seus donos.</p>
+                </div>
+                <div class="card objetivo c5">
+                    <h3>Objetivo</h3>
+                    <p>Treinar código limpo e componentização visual com JavaScript puro, sem usar frameworks.</p>
+                    <dl>
+                        <div><dt>Onde funciona</dt><dd>Web, no computador e no celular</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-func">
+            <div class="wrap">
+                <h2 id="t-func">O que ele <em>faz</em></h2>
+                <ul class="funcs">
+                    <li class="card"><h3>Escolha de perfil</h3><p>O perfil escolhido fica salvo e aparece no topo do catálogo.</p></li>
+                    <li class="card"><h3>Carrosséis</h3><p>Fileiras por tema, com setas para avançar pelos títulos.</p></li>
+                    <li class="card"><h3>Prévia no card</h3><p>Ao passar o mouse, o card cresce e mostra os detalhes e o trailer.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-telas">
+            <div class="wrap">
+                <div class="proj-topo">
+                    <h2 id="t-telas">Telas e <em>mockups</em></h2>
+                    <p>Clique em uma tela para ver maior.</p>
+                </div>
+                <div class="telas-p">
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: Escolha de quem está assistindo"><span class="win"><img src="../assets/projetos/mininetflix-perfis.webp" width="1440" height="900" alt="Escolha de quem está assistindo" loading="lazy"></span></button><figcaption>Escolha de quem está assistindo</figcaption></figure>
+                    <figure class="tela"><button class="quadro" type="button" aria-label="Ampliar: Prévia com trailer ao passar o mouse"><span class="win"><img src="../assets/projetos/mininetflix-catalogo.webp" width="1440" height="900" alt="Prévia com trailer ao passar o mouse" loading="lazy"></span></button><figcaption>Prévia com trailer ao passar o mouse</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" aria-labelledby="t-tec">
+            <div class="wrap">
+                <h2 id="t-tec">Feito com <em>estas tecnologias</em></h2>
+                <dl class="tecs">
+                    <div><dt translate="no">HTML5</dt><dd>Estrutura das páginas</dd></div>
+                    <div><dt translate="no">CSS3</dt><dd>Visual e animações dos cards</dd></div>
+                    <div><dt translate="no">JavaScript</dt><dd>Componentes em módulos, sem framework</dd></div>
+                    <div><dt translate="no">YouTube</dt><dd>Trailers nas prévias</dd></div>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fim">
+        <canvas class="luz" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <h2>Veja o projeto <em>funcionando</em></h2>
+            <p class="lead">O MiniNetflix está publicado. Escolha um perfil e passe o mouse pelos títulos.</p>
+            <a class="btn btn-g2" href="https://miniprojeto-netflix.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o MiniNetflix<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><span class="sr">, em nova aba</span></a>
+            <p class="url" translate="no">miniprojeto-netflix.vercel.app</p>
+            <nav class="vizinhos" aria-label="Outros projetos">
+                <a class="card" href="site-cozinha.html"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg><span><small>Projeto anterior</small><b translate="no">Site Cozinha</b></span></a>
+                <a class="card" href="calculadora-imc.html"><span><small>Próximo projeto</small><b translate="no">Calculadora IMC</b></span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+            </nav>
+            <p class="copy">© 2027 Éderson Façanha. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <dialog class="zoom" aria-label="Tela ampliada"><button type="button" aria-label="Fechar">Fechar</button><img src="data:," alt=""><p></p></dialog>
+
+    <script src="../comum.js" defer></script>
+    <script src="../projeto.js" defer></script>
+</body>
+
+</html>
